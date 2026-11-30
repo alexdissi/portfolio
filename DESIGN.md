@@ -56,8 +56,10 @@ Body max width is the max-w-2xl column; bio capped at max-w-lg.
 - CTA primary: rounded-xl (12px corners, never pill), accent fill.
 - CTA secondary: rounded-xl slate border, hover darkens border + text.
 - Chips: rounded-full, bordered (home) or gray-100 fill (card), mono 13px.
-- FeaturedCard (home): rounded-2xl bordered card, OG image with hover zoom 1.02,
-  hover lift -0.5 + shadow, accent link, optional source link.
+- Editorial portfolio layout (owner decision, Nov 2026): left-aligned intro with a
+  sentence headline, text links instead of CTA buttons, CaseStudy blocks (large
+  visual, then Year/Type/Role/Platform beside description, stack and links),
+  compact experience and education lists, large email in the footer.
 - Projects page: wider max-w-5xl column. Each project is a ruled row: text
   column (name, tagline, description, Type/Role/Platform/Stack definition list,
   accent CTA + outline source CTA) beside a sticky OG image; anchor chips on top.

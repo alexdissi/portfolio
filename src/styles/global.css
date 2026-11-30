@@ -11,28 +11,22 @@
 /* Brand tokens — monochrome canvas + one indigo accent
    (echoes Murmur's lavender for a coherent personal brand) */
 :root {
-  --background: #f7f7fb;
-  --foreground: #18181f;
-  --accent: #4f46e5;
-  --accent-muted: rgba(79, 70, 229, 0.55);
+  color-scheme: dark;
+  --background: #050507;
+  --foreground: #ececf1;
+  --accent: #a5b4fc;
+  --accent-strong: #6366f1;
+  --accent-muted: rgba(165, 180, 252, 0.55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --font-display: "Bricolage Grotesque", "Geist Variable", ui-sans-serif, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0b10;
-    --foreground: #ececf1;
-    --accent: #a5b4fc;
-    --accent-muted: rgba(165, 180, 252, 0.55);
-  }
 }
 
 body {
@@ -57,11 +51,10 @@ html {
 
 /* Soft indigo glow behind the hero */
 .hero-glow {
-  background: radial-gradient(
-    60% 50% at 50% 0%,
-    color-mix(in oklab, var(--accent) 10%, transparent),
-    transparent 70%
-  );
+  background:
+    radial-gradient(42% 48% at 50% 18%, rgba(99, 102, 241, 0.38), transparent 70%),
+    radial-gradient(30% 36% at 24% 34%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(30% 36% at 76% 34%, rgba(59, 130, 246, 0.16), transparent 70%);
 }
 
 /* Fine dot grid under the hero, fading out toward the bottom.
@@ -72,7 +65,7 @@ html {
 }
 .dot-grid-base {
   background-image: radial-gradient(
-    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+    color-mix(in oklab, var(--foreground) 10%, transparent) 1px,
     transparent 1px
   );
   background-size: 22px 22px;
@@ -202,6 +195,10 @@ html {
   body {
     background: white;
     color: black;
+  }
+  .card-dark {
+    background: white !important;
+    color: black !important;
   }
   .rise,
   .reveal {

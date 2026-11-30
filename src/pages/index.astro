@@ -5,6 +5,7 @@ import FeaturedCard from "../components/FeaturedCard.astro";
 import HeroBackdrop from "../components/HeroBackdrop.astro";
 import Icon from "../components/Icon.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
@@ -21,89 +22,95 @@ const education = [
   { school: "GRETA 93", degree: "Application Developer, then Web & Mobile Web Developer (DWWM)", dates: ["Nov 2022 – Jul 2023 · Bac +3", "Oct 2021 – Jul 2022 · Bac +2"] },
   { school: "Lycée Champlain", degree: "STI2D, Technological Baccalaureate", dates: ["Sep 2014 – Jul 2017"] },
 ];
-const secondary = "inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-slate-100";
+const ghost = "inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.06] px-5 text-sm font-medium text-zinc-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] transition-colors hover:bg-white/10";
+const tints = ["99,102,241", "59,130,246"];
 ---
+
 <Base title="Alexandre Dissi · Go / React Software Engineer" description="Go/React software engineer in France. Building scalable SaaS applications, native macOS apps and high-impact web products with clean architecture and performance in mind.">
-  <div class="relative min-h-screen">
+  <SiteHeader />
+  <div class="relative">
     <HeroBackdrop />
-    <div class="relative mx-auto max-w-2xl px-6 py-16 sm:px-8 lg:px-12">
-      <main>
-        <div class="flex flex-col items-center pb-16 text-center sm:pb-20">
-          <div class="rise mb-6 rounded-full bg-gradient-to-b from-accent/50 via-slate-200 to-transparent p-[2px] shadow-lg shadow-slate-300/40 dark:via-slate-800 dark:shadow-black/40">
-            <div class="h-24 w-24 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-              <Image src={profil} alt="Portrait of Alexandre Dissi" width={96} height={96} widths={[96, 192]} sizes="96px" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
-            </div>
-          </div>
-          <h1 class="rise mb-2 font-display text-4xl font-semibold tracking-tight text-slate-900 [view-transition-name:identity] sm:text-5xl dark:text-slate-100" style="--rd:120ms">Alexandre Dissi</h1>
-          <p class="rise mb-1 text-lg text-slate-600 dark:text-slate-300" style="--rd:180ms">Software Engineer (Go / React)</p>
-          <p class="rise mb-8 text-sm text-slate-600 dark:text-slate-400" style="--rd:220ms">France</p>
-          <div class="rise mb-8 max-w-lg text-slate-600 dark:text-slate-300" style="--rd:280ms">
-            <p class="text-lg leading-relaxed">Software Engineer passionate about building scalable SaaS applications and high-impact web solutions. Currently helping Hublead.io grow by designing and delivering robust backend services in Go and modern front-end experiences with React.</p>
-            <p class="mt-4 text-lg leading-relaxed">On the side I ship native Mac apps end to end: Murmur for dictation, Glimpse for screenshots.</p>
-          </div>
-          <ul class="rise mb-10 flex flex-wrap justify-center gap-2" style="--rd:340ms" aria-label="Languages">
-            {["Go", "TypeScript", "Python", "Swift"].map((skill) => (
-              <li class="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[13px] text-slate-700 transition-colors hover:border-accent/50 hover:text-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">{skill}</li>
-            ))}
-          </ul>
-          <div class="rise flex flex-wrap items-center justify-center gap-3" style="--rd:400ms">
-            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/85 dark:text-slate-950"><Icon name="mail" />Get in touch</a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="github" />GitHub</a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="linkedin" />LinkedIn</a>
-          </div>
+    <main class="relative">
+      <section class="mx-auto flex max-w-3xl flex-col items-center px-6 pt-20 pb-24 text-center sm:px-8 sm:pt-28">
+        <p class="rise inline-flex items-center gap-2.5 rounded-full bg-white/[0.05] py-1 pr-4 pl-1 text-[13px] text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]">
+          <Image src={profil} alt="Portrait of Alexandre Dissi" width={28} height={28} widths={[28, 56]} sizes="28px" loading="eager" class="size-7 rounded-full object-cover" />
+          Alexandre Dissi · Software Engineer at Hublead
+        </p>
+        <h1 class="rise mt-7 font-display text-[44px] leading-[1.02] font-semibold tracking-[-0.04em] text-zinc-50 sm:text-7xl" style="--rd:100ms">I build SaaS in Go and React, and Mac apps on the side.</h1>
+        <p class="rise mt-6 max-w-xl text-lg leading-relaxed text-zinc-400" style="--rd:180ms">Based in France. I design and deliver backend services in Go and front-ends in React at Hublead, and ship native Mac apps end to end: Murmur for dictation, Glimpse for screenshots.</p>
+        <div class="rise mt-9 flex flex-wrap items-center justify-center gap-3" style="--rd:260ms">
+          <a href={`mailto:${site.email}`} class="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-black shadow-[0_8px_30px_-10px_rgba(255,255,255,0.35)] transition-colors hover:bg-zinc-200"><Icon name="mail" />Get in touch</a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class={ghost}><Icon name="github" />GitHub</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={ghost}><Icon name="linkedin" />LinkedIn</a>
         </div>
+        <ul class="rise mt-8 flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-[13px] text-zinc-400" style="--rd:320ms" aria-label="Languages">
+          {["Go", "TypeScript", "Python", "Swift"].map((l) => <li>{l}</li>)}
+        </ul>
+      </section>
 
-        <section class="reveal mb-20 sm:mb-28" aria-labelledby="featured">
-          <div class="mb-8 flex items-center gap-4">
-            <h2 id="featured" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Featured Projects</h2>
-            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
-            <a href="/projects" class="font-mono text-xs text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-100">All projects</a>
+      <section class="reveal mx-auto max-w-5xl px-6 pb-24 sm:px-8 sm:pb-32 lg:px-12" aria-labelledby="featured">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-[13px] text-accent">Projects</p>
+            <h2 id="featured" class="mt-3 font-display text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">Things I shipped.</h2>
           </div>
-          <div class="space-y-10 sm:-mx-6 lg:-mx-14">
-            {featured.map((p) => <FeaturedCard project={p} />)}
-          </div>
-        </section>
+          <a href="/projects" class="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-100">All projects<Icon name="arrow" class="size-3.5" /></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          {featured.map((p, i) => <FeaturedCard project={p} tint={tints[i % tints.length]} />)}
+        </div>
+      </section>
 
-        <section class="reveal mb-12" aria-labelledby="experience">
-          <div class="mb-8 flex items-center gap-4">
-            <h2 id="experience" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Experience</h2>
-            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+      <section class="reveal mx-auto max-w-5xl border-t border-white/10 px-6 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="experience">
+        <div class="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <p class="font-mono text-[13px] text-accent">Experience</p>
+            <h2 id="experience" class="mt-3 font-display text-4xl font-semibold tracking-tight text-zinc-50">Where I work.</h2>
           </div>
-          <div class="relative space-y-10 border-l border-slate-200 pl-6 dark:border-slate-800">
+          <div class="relative space-y-10 border-l border-white/10 pl-6">
             <span aria-hidden="true" class="tl-line absolute -left-px top-0 bottom-0 w-px bg-accent/60"></span>
             {experience.map((e) => (
               <div class="relative">
-                <span aria-hidden="true" class:list={["tl-dot absolute -left-[30px] top-1.5 size-2.5 rounded-full", e.current ? "bg-accent ring-4 ring-accent/15" : "bg-slate-300 dark:bg-slate-700"]}></span>
-                <div class="mb-2">
-                  <h3 class="font-display text-lg font-medium text-slate-900 dark:text-slate-100">{e.company}</h3>
-                  <p class="text-slate-600 dark:text-slate-300">{e.role}</p>
-                </div>
-                <p class="mb-4 font-mono text-[13px] text-slate-600 dark:text-slate-400"><span class="font-medium">{e.dates}</span> · {e.where}</p>
-                {e.body.map((b) => <p class="text-slate-600 dark:text-slate-300">{b}</p>)}
+                <span aria-hidden="true" class:list={["tl-dot absolute -left-[30px] top-2 size-2.5 rounded-full", e.current ? "bg-accent ring-4 ring-accent/20" : "bg-zinc-700"]}></span>
+                <h3 class="font-display text-xl font-semibold tracking-tight text-zinc-100">{e.company}</h3>
+                <p class="text-zinc-300">{e.role}</p>
+                <p class="mt-2 mb-3 font-mono text-[13px] text-zinc-400"><span class="text-zinc-300">{e.dates}</span> · {e.where}</p>
+                {e.body.map((b) => <p class="leading-relaxed text-zinc-400">{b}</p>)}
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="reveal mb-16" aria-labelledby="education">
-          <div class="mb-8 flex items-center gap-4">
-            <h2 id="education" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Education</h2>
-            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+      <section class="reveal mx-auto max-w-5xl border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12" aria-labelledby="education">
+        <div class="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <p class="font-mono text-[13px] text-accent">Education</p>
+            <h2 id="education" class="mt-3 font-display text-4xl font-semibold tracking-tight text-zinc-50">Where I learned.</h2>
           </div>
-          <div class="space-y-6">
+          <div class="divide-y divide-white/10 border-y border-white/10">
             {education.map((ed) => (
-              <div class="sm:grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+              <div class="gap-8 py-5 sm:grid sm:grid-cols-[1fr_auto] sm:items-baseline">
                 <div>
-                  <h3 class="font-display text-base font-medium text-slate-900 dark:text-slate-100">{ed.school}</h3>
-                  <p class="text-sm text-slate-600 dark:text-slate-300">{ed.degree}</p>
+                  <h3 class="font-display text-lg font-semibold tracking-tight text-zinc-100">{ed.school}</h3>
+                  <p class="text-sm text-zinc-400">{ed.degree}</p>
                 </div>
-                <div class="mt-1 font-mono text-[13px] text-slate-600 sm:mt-0 sm:text-right dark:text-slate-400">{ed.dates.map((d) => <p>{d}</p>)}</div>
+                <div class="mt-1 font-mono text-[13px] text-zinc-400 sm:mt-0 sm:text-right">{ed.dates.map((d) => <p>{d}</p>)}</div>
               </div>
             ))}
           </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden border-t border-white/10" aria-labelledby="contact-cta">
+        <div aria-hidden="true" class="hero-glow absolute inset-0"></div>
+        <div class="relative mx-auto flex max-w-3xl flex-col items-center px-6 py-28 text-center sm:py-36">
+          <h2 id="contact-cta" class="font-display text-5xl font-semibold tracking-[-0.04em] text-zinc-50 sm:text-6xl">Have something to build?</h2>
+          <p class="mt-5 max-w-md text-lg text-zinc-400">Go services, React front-ends and native Mac apps. I usually reply within a day.</p>
+          <a href={`mailto:${site.email}`} class="mt-9 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-black transition-colors hover:bg-zinc-200"><Icon name="mail" />{site.email}</a>
+        </div>
+      </section>
+    </main>
   </div>
+  <SiteFooter />
 </Base>

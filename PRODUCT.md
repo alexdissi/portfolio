@@ -23,9 +23,10 @@ ship end-to-end.
 
 ## Visual decisions already validated by the owner
 
-- Light #fafafa / dark #0a0a0b canvas, accent #4f46e5 (light) / #a5b4fc (dark).
-- Centered max-w-2xl single column, hero glow + dot grid, timeline for
-  experience, rounded-full CTAs, scroll reveals (CSS only, reduced-motion safe).
+- Dark only, in the same family as murmur.dissi.fr (owner decision, Nov 2026):
+  #050507 canvas, lavender accent #a5b4fc, indigo glow, floating pill nav,
+  white pill primary CTA, tinted project cards.
+- Timeline for experience, scroll reveals (CSS only, reduced-motion safe).
 - Featured Murmur and Glimpse cards with real OG images; description in English only.
 - Lumen was removed from the portfolio (owner decision, Nov 2026).
 - No "Open to opportunities" badge (owner removed it).

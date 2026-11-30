@@ -1,7 +1,7 @@
 # Portfolio — Design System
 
-Minimal personal-brand system. Monochrome canvas, one indigo accent, three
-type voices. Shared DNA with murmur.dissi.fr (Bricolage display, indigo
+Dark personal-brand system in the Murmur family: near-black canvas, indigo glow,
+one lavender accent, three type voices. Shared DNA with murmur.dissi.fr (Bricolage display, indigo
 family accent).
 
 ## Colors

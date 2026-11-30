@@ -1,18 +1,51 @@
 ---
-import CaseStudy from "../components/CaseStudy.astro";
+import { Image } from "astro:assets";
+import HeroBackdrop from "../components/HeroBackdrop.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { projects } from "../data/projects";
 import Base from "../layouts/Base.astro";
 ---
 <Base title="Work · Alexandre Dissi" path="/projects" description="Work by Alexandre Dissi: Murmur, free on-device AI dictation for macOS; Glimpse, an open-source Mac app that names and indexes every screenshot; and Hublead, LinkedIn to HubSpot in Go and React.">
-  <SiteHeader current="work" />
-  <main class="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-    <section class="pt-20 pb-14 sm:pt-28">
-      <h1 class="rise max-w-3xl font-display text-[42px] leading-[1.05] font-semibold tracking-[-0.035em] text-zinc-50 sm:text-6xl">Work</h1>
-      <p class="rise mt-6 max-w-2xl text-[17px] leading-relaxed text-zinc-400" style="--rd:80ms">Two Mac apps I designed, built and shipped on my own, and the product I work on every day. Want code samples or a walkthrough? Write to me.</p>
-    </section>
-    {projects.map((p, i) => <CaseStudy project={p} eager={i === 0} level={2} />)}
-  </main>
-  <SiteFooter />
+  <div class="relative overflow-x-clip">
+    <HeroBackdrop />
+    <SiteHeader current="work" />
+    <main class="relative mx-auto max-w-6xl px-6 sm:px-10">
+      <section class="flex flex-wrap items-end justify-between gap-6 pt-20 pb-16 sm:pt-28 sm:pb-24" aria-labelledby="title">
+        <h1 id="title" class="font-display font-semibold leading-[0.88] tracking-[-0.055em] text-zinc-50 [font-size:clamp(72px,16vw,220px)]" aria-label="Work">{[..."Work"].map((c, i) => <span class="letter" style={`--i:${i}`} aria-hidden="true">{c}</span>)}<span class="letter text-accent" style="--i:4" aria-hidden="true">.</span></h1>
+        <p class="rise max-w-xs pb-4 text-zinc-400" style="--rd:500ms">Two Mac apps I designed, built and shipped on my own, and the product I work on every day.</p>
+      </section>
+
+      {projects.map((p, i) => (
+        <article id={p.slug} class="reveal scroll-mt-8 border-t border-white/10 py-16 sm:py-24" aria-labelledby={`${p.slug}-title`}>
+          <div class="flex items-baseline justify-between font-mono text-[13px] text-zinc-400"><span>0{i + 1} / 0{projects.length}</span><span>{p.year}</span></div>
+          <h2 id={`${p.slug}-title`} class="mt-4 font-display font-semibold leading-none tracking-[-0.045em] text-zinc-50 [font-size:clamp(52px,10vw,136px)]">{p.name}</h2>
+          <div class:list={["mt-10 grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14", i % 2 === 1 && "md:[&>*:first-child]:order-2"]}>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="group block self-start overflow-hidden rounded-2xl bg-zinc-900 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+              <Image src={p.image} alt="" widths={[480, 720, 960, 1200]} sizes="(min-width: 1152px) 600px, (min-width: 768px) 56vw, 92vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} class="aspect-[1200/630] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+            </a>
+            <div class="flex flex-col">
+              <p class="text-xl leading-snug text-zinc-100 sm:text-2xl">{p.tagline}</p>
+              <p class="mt-5 leading-relaxed text-zinc-400">{p.description}</p>
+              <dl class="mt-8 grid grid-cols-[76px_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-white/10 pt-6 text-sm">
+                <dt class="font-mono text-[12.5px] text-zinc-400">Role</dt><dd class="text-zinc-200">{p.role}</dd>
+                <dt class="font-mono text-[12.5px] text-zinc-400">Type</dt><dd class="text-zinc-200">{p.kind}</dd>
+                <dt class="font-mono text-[12.5px] text-zinc-400">Stack</dt><dd class="text-zinc-200">{p.stack.join(", ")}</dd>
+              </dl>
+              <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" class="group/l inline-flex items-center gap-1.5 text-zinc-100"><span class="underline decoration-white/30 underline-offset-4 transition-colors group-hover/l:decoration-accent">{p.urlLabel}</span><span class="transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5">↗</span></a>
+                {p.source && <a href={p.source} target="_blank" rel="noopener noreferrer" class="text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100">Source code ↗</a>}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <section class="reveal border-t border-white/10 py-20 sm:py-28" aria-labelledby="next">
+        <h2 id="next" class="font-mono text-[13px] text-zinc-400">Next one could be yours</h2>
+        <a href="/contact" class="group mt-5 inline-flex items-baseline gap-4 font-display font-semibold tracking-[-0.045em] text-zinc-50 [font-size:clamp(40px,8vw,112px)] leading-none">Say hello<span class="text-accent transition-transform duration-500 group-hover:translate-x-3">→</span></a>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
 </Base>

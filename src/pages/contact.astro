@@ -1,20 +1,41 @@
 ---
-import Icon from "../components/Icon.astro";
+import HeroBackdrop from "../components/HeroBackdrop.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
-const secondary = "inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-zinc-50";
+
+const rows = [
+  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "LinkedIn", value: "in/alexandredissi", href: site.linkedin },
+  { label: "GitHub", value: "alexdissi", href: site.github },
+];
 ---
 <Base title="Contact · Alexandre Dissi" path="/contact" description="Get in touch with Alexandre Dissi for opportunities, consulting, or questions.">
-  <SiteHeader current="contact" />
-  <main class="mx-auto max-w-2xl px-6 py-16 sm:px-8 lg:px-12">
-    <h1 class="rise mb-4 font-display text-3xl font-semibold tracking-tight text-zinc-50 ">Contact</h1>
-    <p class="rise mb-10 text-zinc-400 " style="--rd:80ms">For opportunities, consulting, or questions. I usually reply within a day.</p>
-    <div class="rise flex flex-wrap items-center gap-3" style="--rd:140ms">
-      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-zinc-200"><Icon name="mail" />{site.email}</a>
-      <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="linkedin" />LinkedIn</a>
-      <a href={site.github} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="github" />GitHub</a>
-    </div>
-    <p class="mt-8 text-sm text-zinc-400 ">Based in France · Remote-friendly</p>
-  </main>
+  <div class="relative overflow-x-clip">
+    <HeroBackdrop />
+    <SiteHeader current="contact" />
+    <main class="relative mx-auto max-w-6xl px-6 sm:px-10">
+      <section class="pt-20 pb-16 sm:pt-28" aria-labelledby="title">
+        <h1 id="title" class="font-display font-semibold leading-[0.88] tracking-[-0.055em] text-zinc-50 [font-size:clamp(72px,16vw,220px)]" aria-label="Say hello">
+          <span class="block" aria-hidden="true">{[..."Say"].map((c, i) => <span class="letter" style={`--i:${i}`}>{c}</span>)}</span>
+          <span class="block text-accent" aria-hidden="true">{[..."hello."].map((c, i) => <span class="letter" style={`--i:${i + 3}`}>{c}</span>)}</span>
+        </h1>
+        <p class="rise mt-10 max-w-md text-lg text-zinc-400" style="--rd:600ms">For a role, a project or a question. Based in France, I usually reply within a day.</p>
+      </section>
+
+      <ul class="mb-24 border-t border-white/10" aria-label="Ways to reach me">
+        {rows.map((r, i) => (
+          <li class="rise" style={`--rd:${700 + i * 80}ms`}>
+            <a href={r.href} target={r.href.startsWith("http") ? "_blank" : undefined} rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined} class="group grid grid-cols-[96px_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-white/10 py-7 sm:grid-cols-[160px_minmax(0,1fr)_auto] sm:py-9">
+              <span class="font-mono text-[13px] text-zinc-400">{r.label}</span>
+              <span class="truncate font-display font-semibold tracking-[-0.035em] text-zinc-100 transition-[color,translate] duration-500 [font-size:clamp(24px,5vw,64px)] leading-none group-hover:translate-x-3 group-hover:text-accent">{r.value}</span>
+              <span class="text-xl text-zinc-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-zinc-100">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+    <SiteFooter />
+  </div>
 </Base>

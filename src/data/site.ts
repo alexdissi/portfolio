@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://dissi.fr",
+  url: "https://www.dissi.fr",
   name: "Alexandre Dissi",
   email: "alexandre@dissi.fr",
   github: "https://github.com/alexdissi",

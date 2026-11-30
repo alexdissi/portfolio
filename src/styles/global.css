@@ -222,3 +222,21 @@ html {
     text-decoration: none;
   }
 }
+
+.letter {
+  display: inline-block;
+  animation: letter-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 45ms + 80ms);
+}
+@keyframes letter-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.45em) rotate(6deg);
+    filter: blur(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: none;
+  }
+}

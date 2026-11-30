@@ -1,91 +1,136 @@
 ---
 import { Image } from "astro:assets";
 import profil from "../assets/profil.jpg";
-import CaseStudy from "../components/CaseStudy.astro";
 import HeroBackdrop from "../components/HeroBackdrop.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import SiteHeader from "../components/SiteHeader.astro";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
 
-const featured = projects.filter((p) => p.featured);
-const experience = [
-  { company: "Hublead", role: "Software Engineer", dates: "Jan 2025 – Present", where: "France · Hybrid", current: true, body: ["Working on a Chrome extension that integrates LinkedIn with HubSpot, enabling sales professionals to import contacts and sync activities seamlessly. Helping scale the platform that serves thousands of users with robust backend services in Go and modern front-end experiences."] },
-  { company: "CashNow", role: "Full-Stack Developer", dates: "Oct 2023 – Jan 2025", where: "Greater Paris Metropolitan Region · Apprenticeship", body: ["Worked on the development of a SaaS platform for financial management and risk monitoring. Tech: Front-end, Symfony, and more."] },
-  { company: "CAFOC", role: "Front-end Developer", dates: "Apr 2023 – Jun 2023", where: "Créteil, France · Hybrid · Internship", body: ["Front-end feature development and improvements to the Gret@ Distance training platform. Tech: front-end development, UI/UX implementation."] },
-  { company: "École Normale Supérieure (ENS)", role: "Full-Stack Developer", dates: "Mar 2022 – Jun 2022", where: "Paris · On-site · Internship", body: ["Built an internship offer platform end to end. Tech: front-end development, UI design."] },
-];
-const education = [
-  { school: "Sup de Vinci, École d'Informatique", degree: "Master's Degree (Development specialization), Computer Science", dates: ["Sep 2023 – Sep 2025 · Bac +5"] },
-  { school: "GRETA 93", degree: "Application Developer, then Web & Mobile Web Developer (DWWM)", dates: ["Nov 2022 – Jul 2023 · Bac +3", "Oct 2021 – Jul 2022 · Bac +2"] },
-  { school: "Lycée Champlain", degree: "STI2D, Technological Baccalaureate", dates: ["Sep 2014 – Jul 2017"] },
-];
+const first = "Alexandre";
+const last = "Dissi";
+const words = ["SaaS in Go", "React front-ends", "Mac apps", "fast software"];
+const marquee = ["Go", "React", "TypeScript", "Swift", "SwiftUI", "Python", "PostgreSQL", "Astro", "Chrome extensions", "Apple Intelligence"];
 ---
-
-<Base title="Alexandre Dissi · Go / React Software Engineer" description="Portfolio of Alexandre Dissi, software engineer in France. Go and React at Hublead, and native Mac apps: Murmur and Glimpse.">
-  <div class="relative">
+<Base title="Alexandre Dissi · Software Engineer" description="Alexandre Dissi, software engineer in France. Go and React at Hublead, and Mac apps on the side: Murmur and Glimpse.">
+  <div class="relative overflow-x-clip">
     <HeroBackdrop />
-    <div class="relative">
-      <SiteHeader />
-      <main>
-        <section class="mx-auto max-w-5xl px-6 pt-20 pb-20 sm:px-8 sm:pt-32 sm:pb-28 lg:px-12">
-          <Image src={profil} alt="Portrait of Alexandre Dissi" width={64} height={64} widths={[64, 128]} sizes="64px" loading="eager" class="rise size-16 rounded-full object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" />
-          <h1 class="rise mt-8 max-w-4xl font-display text-[42px] leading-[1.05] font-semibold tracking-[-0.035em] text-zinc-50 sm:text-6xl" style="--rd:80ms">Alexandre Dissi is a software engineer building SaaS in Go and React, and Mac apps on the side.</h1>
-          <div class="rise mt-8 grid max-w-4xl gap-x-14 gap-y-4 text-[17px] leading-relaxed text-zinc-400 md:grid-cols-2" style="--rd:160ms">
-            <p>At Hublead I design and deliver backend services in Go and React front-ends for a Chrome extension that connects LinkedIn to HubSpot, used by thousands of sales people.</p>
-            <p>On my own time I ship native Mac apps end to end, from Swift to the website: Murmur for dictation and Glimpse for screenshots. I care about clean architecture and fast software.</p>
+    <header class="relative mx-auto flex max-w-6xl items-center justify-between px-6 pt-7 text-sm sm:px-10">
+      <a href="/" class="font-display text-[15px] font-semibold tracking-tight text-zinc-100 [view-transition-name:identity]">AD</a>
+      <nav aria-label="Primary" class="flex gap-5 text-zinc-400">
+        <a href="#work" class="transition-colors hover:text-zinc-100">Work</a>
+        <a href="#contact" class="transition-colors hover:text-zinc-100">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="relative mx-auto flex min-h-[min(calc(100svh-60px),860px)] max-w-6xl flex-col justify-center px-6 pb-16 sm:px-10" aria-labelledby="name">
+        <h1 id="name" class="font-display font-semibold leading-[0.88] tracking-[-0.055em] text-zinc-50 [font-size:clamp(64px,15vw,210px)]" aria-label={`${first} ${last}`}>
+          <span class="block" aria-hidden="true">{[...first].map((c, i) => <span class="letter" style={`--i:${i}`}>{c}</span>)}</span>
+          <span class="block text-accent" aria-hidden="true">{[...last].map((c, i) => <span class="letter" style={`--i:${i + first.length}`}>{c}</span>)}</span>
+        </h1>
+        <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--rd:900ms">
+          <p class="max-w-md text-xl leading-snug text-zinc-300 sm:text-2xl">
+            Software engineer. I build
+            <span class="rotator" aria-hidden="true">{words.map((w) => <span>{w}</span>)}</span><span class="visually-hidden">SaaS in Go, React front-ends and Mac apps</span>
+          </p>
+          <div class="flex items-center gap-4">
+            <Image src={profil} alt="Portrait of Alexandre Dissi" width={56} height={56} widths={[56, 112]} sizes="56px" loading="eager" class="size-14 rounded-full object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" />
+            <p class="text-sm leading-relaxed text-zinc-400">Now at <a href="https://www.hublead.io" target="_blank" rel="noopener noreferrer" class="text-zinc-100 underline decoration-white/30 underline-offset-4 hover:decoration-accent">Hublead</a><br />Go · React · Swift</p>
           </div>
-          <ul class="rise mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" style="--rd:220ms" aria-label="Links">
-            <li><a href={`mailto:${site.email}`} class="text-zinc-100 underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-accent">{site.email}</a></li>
-            <li><a href={site.github} target="_blank" rel="noopener noreferrer" class="text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100">GitHub ↗</a></li>
-            <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100">LinkedIn ↗</a></li>
-            <li class="font-mono text-[13px] text-zinc-400">France · Go · TypeScript · Python · Swift</li>
-          </ul>
-        </section>
+        </div>
+      </section>
 
-        <section class="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12" aria-labelledby="work">
-          <div class="flex items-baseline justify-between gap-4 pb-6">
-            <h2 id="work" class="font-mono text-[13px] text-zinc-400">Selected work</h2>
-            <a href="/projects" class="text-sm text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100">All work, including Hublead</a>
-          </div>
-          {featured.map((p, i) => <CaseStudy project={p} eager={i === 0} />)}
-        </section>
+      <div class="marquee border-y border-white/10 py-5" aria-hidden="true">
+        <div class="track font-display text-3xl font-semibold tracking-tight text-zinc-400 sm:text-4xl">
+          {[0, 1].map(() => <span class="flex shrink-0 items-center">{marquee.map((m) => <span class="flex items-center px-6">{m}<span class="ml-12 size-2 rotate-45 bg-accent"></span></span>)}</span>)}
+        </div>
+      </div>
 
-        <section id="experience" class="reveal mx-auto max-w-5xl scroll-mt-10 px-6 pt-10 pb-16 sm:px-8 lg:px-12" aria-labelledby="experience-title">
-          <h2 id="experience-title" class="border-t border-white/10 pt-14 pb-6 font-mono text-[13px] text-zinc-400">Experience</h2>
-          <ol class="divide-y divide-white/10 border-y border-white/10">
-            {experience.map((e) => (
-              <li class="grid gap-3 py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-14">
-                <div>
-                  <h3 class="font-display text-xl font-semibold tracking-tight text-zinc-100">{e.company}{e.current && <span class="ml-2 align-middle font-mono text-[11px] font-normal text-accent">now</span>}</h3>
-                  <p class="mt-1 font-mono text-[13px] text-zinc-400">{e.dates}</p>
-                </div>
-                <div>
-                  <p class="text-zinc-200">{e.role} <span class="text-zinc-400">· {e.where}</span></p>
-                  {e.body.map((b) => <p class="mt-2 leading-relaxed text-zinc-400">{b}</p>)}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+      <section id="work" class="relative mx-auto max-w-6xl scroll-mt-6 px-6 py-24 sm:px-10 sm:py-32" aria-labelledby="work-title">
+        <h2 id="work-title" class="font-mono text-[13px] text-zinc-400">Selected work</h2>
+        <ul class="work mt-8 border-t border-white/10">
+          {projects.map((p, i) => (
+            <li class="reveal">
+              <a href={p.url} target="_blank" rel="noopener noreferrer" class="row group grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-6 border-b border-white/10 py-8 sm:gap-x-10 sm:py-10" data-preview={i}>
+                <span class="font-mono text-[13px] text-zinc-400">0{i + 1}</span>
+                <span class="min-w-0">
+                  <span class="name block font-display font-semibold tracking-[-0.04em] text-zinc-100 transition-[color,translate] duration-500 [font-size:clamp(44px,8vw,112px)] leading-none group-hover:translate-x-3 group-hover:text-accent">{p.name}</span>
+                  <span class="mt-3 block text-zinc-400 sm:text-lg">{p.tagline} <span class="font-mono text-[13px] text-zinc-400">· {p.stack.slice(0, 3).join(", ")}</span></span>
+                </span>
+                <span class="font-mono text-[13px] text-zinc-400">{p.year}<span class="ml-3 inline-block text-zinc-100 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span></span>
+              </a>
+              <span class="thumb-m mt-0 block overflow-hidden rounded-xl sm:hidden" aria-hidden="true"><Image src={p.image} alt="" widths={[480, 800]} sizes="92vw" loading="lazy" class="aspect-[1200/630] w-full object-cover" /></span>
+            </li>
+          ))}
+        </ul>
+        <div class="preview pointer-events-none fixed top-0 left-0 z-30 hidden w-[380px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.1)] sm:block" aria-hidden="true">
+          {projects.map((p, i) => <Image src={p.image} alt="" widths={[480, 760]} sizes="380px" loading="lazy" data-img={i} class="absolute inset-0 aspect-[1200/630] w-full object-cover opacity-0 transition-opacity duration-300" />)}
+          <div class="aspect-[1200/630]"></div>
+        </div>
+      </section>
 
-        <section class="reveal mx-auto max-w-5xl px-6 pb-8 sm:px-8 lg:px-12" aria-labelledby="education-title">
-          <h2 id="education-title" class="pt-6 pb-6 font-mono text-[13px] text-zinc-400">Education</h2>
-          <ol class="divide-y divide-white/10 border-y border-white/10">
-            {education.map((ed) => (
-              <li class="grid gap-2 py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-14">
-                <p class="font-mono text-[13px] text-zinc-400">{ed.dates.map((d) => <span class="block">{d}</span>)}</p>
-                <div>
-                  <h3 class="font-display text-lg font-semibold tracking-tight text-zinc-100">{ed.school}</h3>
-                  <p class="text-sm text-zinc-400">{ed.degree}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
+      <section id="contact" class="relative mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="font-mono text-[13px] text-zinc-400">Say hello</h2>
+        <a href={`mailto:${site.email}`} class="mail group mt-6 inline-block font-display font-semibold tracking-[-0.045em] text-zinc-50 [font-size:clamp(40px,9vw,132px)] leading-[0.95]">
+          <span class="relative">{site.email}<span class="line absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100"></span></span>
+        </a>
+        <div class="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-8 text-sm text-zinc-400">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-100">GitHub ↗</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-100">LinkedIn ↗</a>
+          <p class="text-xs sm:ml-auto">© 2026 Alexandre Dissi</p>
+        </div>
+      </section>
+    </main>
   </div>
 </Base>
+
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .letter { display: inline-block; animation: letter-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 45ms + 80ms); }
+  @keyframes letter-in { from { opacity: 0.01; transform: translateY(0.45em) rotate(6deg); filter: blur(8px); } }
+  .rotator { position: relative; display: inline-grid; vertical-align: bottom; height: 1.3em; overflow: hidden; color: #fff; }
+  .rotator span { grid-area: 1 / 1; white-space: nowrap; animation: rot 10s cubic-bezier(0.7, 0, 0.3, 1) infinite; transform: translateY(110%); }
+  .rotator span:nth-child(2) { animation-delay: 2.5s; }
+  .rotator span:nth-child(3) { animation-delay: 5s; }
+  .rotator span:nth-child(4) { animation-delay: 7.5s; }
+  .rotator span:first-child { transform: translateY(0); }
+  @keyframes rot { 0% { transform: translateY(110%); } 4%, 25% { transform: translateY(0); } 29%, 100% { transform: translateY(-110%); } }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; width: max-content; animation: scroll 40s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .preview { opacity: 0; transform: translate3d(var(--x, -999px), var(--y, -999px), 0) scale(.85); transition: opacity .25s, transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .preview.on { opacity: 1; transform: translate3d(var(--x), var(--y), 0) scale(1); }
+  .thumb-m { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) {
+    .letter { animation: none; }
+    .rotator span { animation: none; transform: translateY(110%); }
+    .rotator span:first-child { transform: none; }
+    .track { animation: none; }
+  }
+</style>
+
+<script>
+  const preview = document.querySelector<HTMLElement>(".preview");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (preview && fine) {
+    const imgs = Array.from(preview.querySelectorAll<HTMLElement>("[data-img]"));
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.18;
+      cy += (y - cy) * 0.18;
+      preview.style.setProperty("--x", `${cx + 24}px`);
+      preview.style.setProperty("--y", `${cy - 110}px`);
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+    document.querySelectorAll<HTMLElement>("[data-preview]").forEach((row) => {
+      row.addEventListener("pointerenter", (e) => {
+        imgs.forEach((im) => { im.style.opacity = im.dataset.img === row.dataset.preview ? "1" : "0"; im.removeAttribute("loading"); });
+        if (!preview.classList.contains("on")) { cx = x = e.clientX; cy = y = e.clientY; }
+        preview.classList.add("on");
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      row.addEventListener("pointerleave", () => preview.classList.remove("on"));
+    });
+    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!raf && preview.classList.contains("on")) raf = requestAnimationFrame(loop); }, { passive: true });
+  }
+</script>

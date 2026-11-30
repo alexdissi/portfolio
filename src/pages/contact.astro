@@ -1,0 +1,20 @@
+---
+import Icon from "../components/Icon.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { site } from "../data/site";
+import Base from "../layouts/Base.astro";
+const secondary = "inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-slate-100";
+---
+<Base title="Contact · Alexandre Dissi" path="/contact" description="Get in touch with Alexandre Dissi for opportunities, consulting, or questions.">
+  <SiteHeader current="contact" />
+  <main class="mx-auto max-w-2xl px-6 py-16 sm:px-8 lg:px-12">
+    <h1 class="rise mb-4 font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">Contact</h1>
+    <p class="rise mb-10 text-slate-600 dark:text-slate-300" style="--rd:80ms">For opportunities, consulting, or questions. I usually reply within a day.</p>
+    <div class="rise flex flex-wrap items-center gap-3" style="--rd:140ms">
+      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/85 dark:text-slate-950"><Icon name="mail" />{site.email}</a>
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="linkedin" />LinkedIn</a>
+      <a href={site.github} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="github" />GitHub</a>
+    </div>
+    <p class="mt-8 text-sm text-slate-600 dark:text-slate-400">Based in France · Remote-friendly</p>
+  </main>
+</Base>

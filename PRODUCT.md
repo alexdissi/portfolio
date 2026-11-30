@@ -6,8 +6,8 @@ register: brand
 
 Personal portfolio of Alexandre Dissi (dissi.fr). Goal: present Alexandre as a
 sharp, craft-driven software engineer, drive contact (email/LinkedIn) and
-showcase Murmur, his flagship side project, as proof of ability to ship
-end-to-end.
+showcase Murmur and Glimpse, his two shipped Mac apps, as proof of ability to
+ship end-to-end.
 
 ## Users
 
@@ -26,7 +26,8 @@ end-to-end.
 - Light #fafafa / dark #0a0a0b canvas, accent #4f46e5 (light) / #a5b4fc (dark).
 - Centered max-w-2xl single column, hero glow + dot grid, timeline for
   experience, rounded-full CTAs, scroll reveals (CSS only, reduced-motion safe).
-- Featured Murmur card with real OG image; description in English only.
+- Featured Murmur and Glimpse cards with real OG images; description in English only.
+- Lumen was removed from the portfolio (owner decision, Nov 2026).
 - No "Open to opportunities" badge (owner removed it).
 - Typography: Bricolage Grotesque for display (shared with Murmur),
   Geist for body, Geist Mono for meta/taxonomy (dates, chips, eyebrows).

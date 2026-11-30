@@ -1,0 +1,33 @@
+<div id="hero-backdrop" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-80">
+  <div class="hero-glow absolute inset-0"></div>
+  <div class="grid-mask absolute inset-0">
+    <div class="dot-grid-base absolute inset-0"></div>
+    <div class="dot-grid-accent absolute inset-0"></div>
+  </div>
+</div>
+<script>
+  const el = document.getElementById("hero-backdrop");
+  const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (el && motionOk) {
+    let raf = 0, tx = -9999, ty = -9999, cx = -9999, cy = -9999;
+    const tick = () => {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      el.style.setProperty("--mx", `${cx.toFixed(1)}px`);
+      el.style.setProperty("--my", `${cy.toFixed(1)}px`);
+      raf = Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if (cx < -999) { cx = tx; cy = ty; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => {
+      tx = cx = -9999;
+      el.style.setProperty("--mx", "-9999px");
+      el.style.setProperty("--my", "-9999px");
+    });
+  }
+</script>

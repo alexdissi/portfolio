@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+
+interface Props { title: string; description: string; path?: string }
+const { title, description, path = "/" } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const author = { "@type": "Person", name: site.name, url: `${site.url}/` };
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/` },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.name,
+    url: `${site.url}/`,
+    jobTitle: "Software Engineer",
+    knowsAbout: ["Go", "React", "Swift", "SaaS", "Clean Architecture", "Performance"],
+    sameAs: [site.linkedin, site.github],
+  },
+  ...projects
+    .filter((p) => p.platform === "macOS")
+    .map((p) => ({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: p.name,
+      operatingSystem: "macOS",
+      applicationCategory: "ProductivityApplication",
+      url: p.url,
+      description: p.description,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author,
+    })),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${site.url}/profil.jpg`} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.url}/profil.jpg`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="font-sans">
+    <slot />
+  </body>
+</html>

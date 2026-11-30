@@ -1,0 +1,12 @@
+---
+interface Props { current?: "projects" | "contact"; wide?: boolean }
+const { current, wide = false } = Astro.props;
+const link = "py-2 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100";
+---
+<header class:list={["mx-auto flex w-full items-center justify-between px-6 pt-8 sm:px-8 lg:px-12", wide ? "max-w-5xl" : "max-w-2xl"]}>
+  <a href="/" class="font-display text-sm font-semibold tracking-tight text-slate-900 [view-transition-name:identity] dark:text-slate-100">Alexandre Dissi</a>
+  <nav aria-label="Primary" class="flex items-center gap-6 text-sm">
+    <a href="/projects" class:list={[link, current === "projects" && "text-slate-900 dark:text-slate-100"]} aria-current={current === "projects" ? "page" : undefined}>Projects</a>
+    <a href="/contact" class:list={[link, current === "contact" && "text-slate-900 dark:text-slate-100"]} aria-current={current === "contact" ? "page" : undefined}>Contact</a>
+  </nav>
+</header>

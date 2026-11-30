@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dissi.fr/sitemap-index.xml

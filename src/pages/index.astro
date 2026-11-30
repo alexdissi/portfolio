@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import profil from "../assets/profil.jpg";
+import FeaturedCard from "../components/FeaturedCard.astro";
+import HeroBackdrop from "../components/HeroBackdrop.astro";
+import Icon from "../components/Icon.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+const featured = projects.filter((p) => p.featured);
+const experience = [
+  { company: "Hublead", role: "Software Engineer", dates: "Jan 2025 – Present", where: "France · Hybrid", current: true, body: ["Working on a Chrome extension that integrates LinkedIn with HubSpot, enabling sales professionals to import contacts and sync activities seamlessly. Helping scale the platform that serves thousands of users with robust backend services in Go and modern front-end experiences."] },
+  { company: "CashNow", role: "Full-Stack Developer", dates: "Oct 2023 – Jan 2025", where: "Greater Paris Metropolitan Region · Apprenticeship", body: ["Worked on the development of a SaaS platform for financial management and risk monitoring. Tech: Front-end, Symfony, and more."] },
+  { company: "CAFOC", role: "Front-end Developer", dates: "Apr 2023 – Jun 2023", where: "Créteil, France · Hybrid · Internship", body: ["Front-end feature development and improvements to the Gret@ Distance training platform. Tech: front-end development, UI/UX implementation."] },
+  { company: "École Normale Supérieure (ENS)", role: "Full-Stack Developer", dates: "Mar 2022 – Jun 2022", where: "Paris · On-site · Internship", body: ["Built an internship offer platform end to end. Tech: front-end development, UI design."] },
+];
+const education = [
+  { school: "Sup de Vinci, École d'Informatique", degree: "Master's Degree (Development specialization), Computer Science", dates: ["Sep 2023 – Sep 2025 · Bac +5"] },
+  { school: "GRETA 93", degree: "Application Developer, then Web & Mobile Web Developer (DWWM)", dates: ["Nov 2022 – Jul 2023 · Bac +3", "Oct 2021 – Jul 2022 · Bac +2"] },
+  { school: "Lycée Champlain", degree: "STI2D, Technological Baccalaureate", dates: ["Sep 2014 – Jul 2017"] },
+];
+const secondary = "inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-slate-100";
+---
+<Base title="Alexandre Dissi · Go / React Software Engineer" description="Go/React software engineer in France. Building scalable SaaS applications, native macOS apps and high-impact web products with clean architecture and performance in mind.">
+  <div class="relative min-h-screen">
+    <HeroBackdrop />
+    <div class="relative mx-auto max-w-2xl px-6 py-16 sm:px-8 lg:px-12">
+      <main>
+        <div class="flex flex-col items-center pb-16 text-center sm:pb-20">
+          <div class="rise mb-6 rounded-full bg-gradient-to-b from-accent/50 via-slate-200 to-transparent p-[2px] shadow-lg shadow-slate-300/40 dark:via-slate-800 dark:shadow-black/40">
+            <div class="h-24 w-24 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+              <Image src={profil} alt="Portrait of Alexandre Dissi" width={96} height={96} widths={[96, 192]} sizes="96px" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
+            </div>
+          </div>
+          <h1 class="rise mb-2 font-display text-4xl font-semibold tracking-tight text-slate-900 [view-transition-name:identity] sm:text-5xl dark:text-slate-100" style="--rd:120ms">Alexandre Dissi</h1>
+          <p class="rise mb-1 text-lg text-slate-600 dark:text-slate-300" style="--rd:180ms">Software Engineer (Go / React)</p>
+          <p class="rise mb-8 text-sm text-slate-600 dark:text-slate-400" style="--rd:220ms">France</p>
+          <div class="rise mb-8 max-w-lg text-slate-600 dark:text-slate-300" style="--rd:280ms">
+            <p class="text-lg leading-relaxed">Software Engineer passionate about building scalable SaaS applications and high-impact web solutions. Currently helping Hublead.io grow by designing and delivering robust backend services in Go and modern front-end experiences with React.</p>
+            <p class="mt-4 text-lg leading-relaxed">On the side I ship native Mac apps end to end: Murmur for dictation, Glimpse for screenshots.</p>
+          </div>
+          <ul class="rise mb-10 flex flex-wrap justify-center gap-2" style="--rd:340ms" aria-label="Languages">
+            {["Go", "TypeScript", "Python", "Swift"].map((skill) => (
+              <li class="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[13px] text-slate-700 transition-colors hover:border-accent/50 hover:text-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">{skill}</li>
+            ))}
+          </ul>
+          <div class="rise flex flex-wrap items-center justify-center gap-3" style="--rd:400ms">
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/85 dark:text-slate-950"><Icon name="mail" />Get in touch</a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="github" />GitHub</a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={secondary}><Icon name="linkedin" />LinkedIn</a>
+          </div>
+        </div>
+
+        <section class="reveal mb-20 sm:mb-28" aria-labelledby="featured">
+          <div class="mb-8 flex items-center gap-4">
+            <h2 id="featured" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Featured Projects</h2>
+            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+            <a href="/projects" class="font-mono text-xs text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-100">All projects</a>
+          </div>
+          <div class="space-y-10 sm:-mx-6 lg:-mx-14">
+            {featured.map((p) => <FeaturedCard project={p} />)}
+          </div>
+        </section>
+
+        <section class="reveal mb-12" aria-labelledby="experience">
+          <div class="mb-8 flex items-center gap-4">
+            <h2 id="experience" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Experience</h2>
+            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+          </div>
+          <div class="relative space-y-10 border-l border-slate-200 pl-6 dark:border-slate-800">
+            <span aria-hidden="true" class="tl-line absolute -left-px top-0 bottom-0 w-px bg-accent/60"></span>
+            {experience.map((e) => (
+              <div class="relative">
+                <span aria-hidden="true" class:list={["tl-dot absolute -left-[30px] top-1.5 size-2.5 rounded-full", e.current ? "bg-accent ring-4 ring-accent/15" : "bg-slate-300 dark:bg-slate-700"]}></span>
+                <div class="mb-2">
+                  <h3 class="font-display text-lg font-medium text-slate-900 dark:text-slate-100">{e.company}</h3>
+                  <p class="text-slate-600 dark:text-slate-300">{e.role}</p>
+                </div>
+                <p class="mb-4 font-mono text-[13px] text-slate-600 dark:text-slate-400"><span class="font-medium">{e.dates}</span> · {e.where}</p>
+                {e.body.map((b) => <p class="text-slate-600 dark:text-slate-300">{b}</p>)}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="reveal mb-16" aria-labelledby="education">
+          <div class="mb-8 flex items-center gap-4">
+            <h2 id="education" class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">Education</h2>
+            <span aria-hidden="true" class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+          </div>
+          <div class="space-y-6">
+            {education.map((ed) => (
+              <div class="sm:grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+                <div>
+                  <h3 class="font-display text-base font-medium text-slate-900 dark:text-slate-100">{ed.school}</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300">{ed.degree}</p>
+                </div>
+                <div class="mt-1 font-mono text-[13px] text-slate-600 sm:mt-0 sm:text-right dark:text-slate-400">{ed.dates.map((d) => <p>{d}</p>)}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  </div>
+</Base>

@@ -12,7 +12,7 @@ family accent).
 | foreground | #18181f | #ececf1 | Default text |
 | accent | #4f46e5 | #a5b4fc | Primary CTA fill, eyebrows, timeline dot + progress line, links, badge tint, chip hover, focus, selection |
 
-Neutrals are Tailwind `slate` (cool, indigo-leaning). Never pure `gray`,
+Neutrals are Tailwind `slate` (secondary text never lighter than slate-600 on the light canvas, for contrast) (cool, indigo-leaning). Never pure `gray`,
 never pure #000/#fff. Cards: white / slate-900/30 with slate-200 /
 slate-800 borders.
 
@@ -56,8 +56,13 @@ Body max width is the max-w-2xl column; bio capped at max-w-lg.
 - CTA primary: rounded-xl (12px corners, never pill), accent fill.
 - CTA secondary: rounded-xl slate border, hover darkens border + text.
 - Chips: rounded-full, bordered (home) or gray-100 fill (card), mono 13px.
-- MurmurCard: rounded-2xl bordered card, OG image with hover zoom 1.02,
-  hover lift -0.5 + shadow, accent link.
+- FeaturedCard (home): rounded-2xl bordered card, OG image with hover zoom 1.02,
+  hover lift -0.5 + shadow, accent link, optional source link.
+- Projects page: wider max-w-5xl column. Each project is a ruled row: text
+  column (name, tagline, description, Type/Role/Platform/Stack definition list,
+  accent CTA + outline source CTA) beside a sticky OG image; anchor chips on top.
+- Stack: Astro (static), Tailwind v4 via @tailwindcss/vite, self-hosted latin
+  font subsets preloaded, astro:assets for images. Lighthouse 100 on every page.
 
 ## Don'ts
 

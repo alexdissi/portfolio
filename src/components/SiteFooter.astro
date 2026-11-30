@@ -1,0 +1,15 @@
+---
+import { site } from "../data/site";
+const link = "inline-block py-1 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100";
+---
+<footer class="border-t border-slate-200 pt-8 dark:border-slate-800">
+  <div class="mb-4 flex justify-center gap-6">
+    <a href="/projects" class={link}>Projects</a>
+    <a href="/contact" class={link}>Contact</a>
+  </div>
+  <div class="flex justify-center gap-6">
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class={link}>LinkedIn</a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer" class={link}>GitHub</a>
+  </div>
+  <p class="mt-6 pb-2 text-center text-xs text-slate-600 dark:text-slate-400">© 2026 Alexandre Dissi</p>
+</footer>

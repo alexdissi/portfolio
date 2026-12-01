@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import glimpseOg from "../assets/glimpse-og.webp";
 import hubleadOg from "../assets/hublead-og.webp";
+import litheOg from "../assets/lithe-og.webp";
 import murmurOg from "../assets/murmur-og.webp";
 
 export interface Project {
@@ -23,6 +24,24 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "lithe",
+    name: "Lithe",
+    tagline: "Every morning, know how far to go.",
+    kind: "Side project",
+    year: "2026",
+    role: "Solo: product, design, backend, app, site",
+    platform: "Web, phone and desktop",
+    url: "https://www.lithe.health/en/",
+    urlLabel: "lithe.health",
+    image: litheOg,
+    imageAlt: "Lithe: Every morning, know how far to go. Your watch and sport app data, read for you and your AI.",
+    description:
+      "Health coach that reads your watch, ring or band and your sport apps, and tells you each morning how well you recovered, how much effort your body can take and when to go to bed. Recovery, sleep, effort, stress and health age are compared with your own normal, never a population average, and a private MCP link lets Claude, ChatGPT or Gemini read the same data.",
+    pitch: "Built solo end to end: a Go API that syncs Google Health and Strava and computes the scores, an OAuth 2.1 MCP server, a React app, an Astro landing page and the brand.",
+    stack: ["Go", "PostgreSQL", "React", "MCP"],
+    featured: true,
+  },
   {
     slug: "murmur",
     name: "Murmur",
